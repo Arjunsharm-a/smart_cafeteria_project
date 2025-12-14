@@ -1,0 +1,25 @@
+digraph CafFSM {
+  rankdir=LR;
+  node [shape = circle, fontsize=12];
+  IDLE; HAS_CREDIT; SELECTED; DISPENSE; RETURN_CHANGE; REFUND; MAINT;
+
+  IDLE -> HAS_CREDIT [label="coin(v) / display(C)"];
+  IDLE -> DISPENSE [label="select(i) [stock>0 & price<=credit] / dispense(i)"];
+  IDLE -> SELECTED [label="select(i) [stock>0 & price>credit] / display(Need)"];
+  IDLE -> REFUND [label="cancel / refund(0)"];
+
+  HAS_CREDIT -> DISPENSE [label="select(i) [price<=credit] / dispense(i)"];
+  HAS_CREDIT -> SELECTED [label="select(i) [price>credit] / display(Need)"];
+  HAS_CREDIT -> REFUND [label="cancel / refund(credit)"];
+
+  SELECTED -> DISPENSE [label="coin(v) [credit+v>=price] / dispense(sel)"];
+  SELECTED -> SELECTED [label="coin(v) [still <price] / display(Need)"];
+  SELECTED -> REFUND [label="cancel / refund(credit)"];
+
+  DISPENSE -> RETURN_CHANGE [label="dispense_done / return_change(if any)"];
+  RETURN_CHANGE -> IDLE [label="done_return / IDLE"];
+  DISPENSE -> IDLE [label="no change / IDLE"];
+
+  MAINT -> MAINT [label="refill / OK"];
+  MAINT -> IDLE [label="exit_admin / IDLE"];
+}

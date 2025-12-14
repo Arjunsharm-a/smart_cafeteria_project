@@ -1,0 +1,5 @@
+tick,action,item,price_charged,change_returned,credit_before
+0,DISPENSE_START,Tea,2000,0,2000
+10,DISPENSE_DONE,,0,0,0
+15,DISPENSE_START,Rice,8000,0,8000
+25,DISPENSE_DONE,,0,0,0
